@@ -1,38 +1,30 @@
-# AI-Driven Financial Analytics Platform
+# FinQuery
 
-A full-stack starter that demonstrates:
-- Natural-language financial data queries
-- Interactive visualizations with **Recharts** and **D3.js**
-- Real-time market updates over **WebSocket**
+Ask a market dashboard questions in plain English, like "show price trend for NVDA" or "top gainers", and get a live chart back.
 
-## Architecture
-- `backend/`: Express API + WebSocket stream + NL query parser
-- `frontend/`: React + Vite dashboard with live charts
+<!-- Add a screenshot here -->
 
-## Run locally
+## How it works
 
-### 1) Start backend
-```bash
-cd backend
-npm install
-npm run dev
-```
-Backend runs on `http://localhost:4000`.
+- **Backend** (`backend/server.js`): an Express API plus a WebSocket server. It simulates a live market for a set of tickers and pushes price updates to every connected client.
+- **Query parser:** `POST /api/query` turns a plain-English question into an intent (price trend, volume, top gainers or market overview) and a ticker, then returns the matching data.
+- **Frontend** (`frontend/`): a React and Vite dashboard that charts the results with Recharts and D3 and updates as new prices stream in.
 
-### 2) Start frontend (new terminal)
-```bash
-cd frontend
-npm install
-npm run dev
-```
-Frontend runs on `http://localhost:5173`.
+## Example queries
 
-## Example natural-language queries
 - `show price trend for NVDA`
 - `volume for AAPL`
 - `top gainers`
 - `market overview`
 
-## Notes
-This starter uses a rule-based NL interpreter (`parseNaturalLanguageQuery`) and mock streaming market data.
-You can replace that parser with an LLM-based intent extraction layer for production use.
+## Run it
+
+```bash
+cd backend && npm install && npm run dev     # http://localhost:4000
+cd frontend && npm install && npm run dev    # http://localhost:5173
+```
+
+## Limits
+
+- Market data is simulated, not live.
+- The query parser is keyword-based, not an LLM. Replacing it with an LLM that extracts the intent and ticker is the natural next step, and the rest of the app would not need to change.
